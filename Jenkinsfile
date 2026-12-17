@@ -28,11 +28,21 @@ pipeline {
                 '''
             }
         }
+
+        stage('Selenium Testing') {
+            steps {
+                echo 'Running AquaGuard automated browser tests'
+
+                bat '''
+                "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" tests\\test_aquaguard.py
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'AquaGuard deployment successful!'
+            echo 'AquaGuard deployment and testing successful!'
         }
 
         failure {
