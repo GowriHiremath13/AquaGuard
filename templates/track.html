@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint | AquaGuard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf7f5;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 { color: #087f73; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            margin-top: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #087f73;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eaf7f5;
+            border-radius: 10px;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #087f73;
+        }
+
+        a { color: #087f73; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔍 Track Your Complaint</h1>
+    <p>Enter your complaint ID to check its current status.</p>
+
+    <form method="POST" action="/track">
+        <input type="text" name="complaint_id"
+               placeholder="Example: AQ-12345678" required>
+        <button type="submit">Track Complaint</button>
+    </form>
+
+    {% if complaint %}
+    <div class="result">
+        <h3>Complaint Details</h3>
+        <p><strong>ID:</strong> {{ complaint['complaint_id'] }}</p>
+        <p><strong>Location:</strong> {{ complaint['location'] }}</p>
+        <p><strong>Description:</strong> {{ complaint['description'] }}</p>
+        <p><strong>Severity:</strong> {{ complaint['severity'] }}</p>
+        <p><strong>Status:</strong>
+            <span class="status">{{ complaint['status'] }}</span>
+        </p>
+        <p><strong>Reported On:</strong> {{ complaint['created_at'] }}</p>
+    </div>
+    {% endif %}
+
+    <p><a href="/">← Back to Home</a></p>
+</div>
+
+</body>
+</html>

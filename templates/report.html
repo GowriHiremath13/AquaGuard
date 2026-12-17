@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Leakage | AquaGuard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf7f5;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 { color: #087f73; }
+        p { color: #555; }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #087f73;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #05645b; }
+        a { color: #087f73; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💧 Report Water Leakage</h1>
+    <p>Help us conserve water. Report a leakage in your area.</p>
+
+    <form method="POST" action="/report">
+
+        <label>Leakage Location</label>
+        <input type="text" name="location"
+               placeholder="Enter area or street name" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="4"
+                  placeholder="Describe the leakage..." required></textarea>
+
+        <label>Severity</label>
+        <select name="severity" required>
+            <option value="">Select severity</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <button type="submit">Submit Complaint</button>
+    </form>
+
+    <p><a href="/">← Back to Home</a></p>
+</div>
+
+</body>
+</html>
