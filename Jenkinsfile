@@ -31,7 +31,7 @@ pipeline {
 
         stage('Selenium Testing') {
             steps {
-                echo 'Running AquaGuard automated browser tests'
+                echo 'Running AquaGuard automated tests'
 
                 bat '''
                 "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" tests\\test_aquaguard.py
@@ -42,11 +42,27 @@ pipeline {
 
     post {
         success {
-            echo 'AquaGuard deployment and testing successful!'
+            withCredentials([string(credentialsId: 'slack-webhook', variable: 'SLACK_WEBHOOK')]) {
+                powershell '''
+                    $payload = @{
+                        text = "SUCCESS: AquaGuard CI/CD pipeline completed! Docker deployment and Selenium tests passed."
+                    } | ConvertTo-Json
+
+                    Invoke-RestMethod -Uri $env:SLACK_WEBHOOK -Method Post -ContentType "application/json" -Body $payload
+                '''
+            }
         }
 
         failure {
-            echo 'AquaGuard pipeline failed!'
+            withCredentials([string(credentialsId: 'slack-webhook', variable: 'SLACK_WEBHOOK')]) {
+                powershell '''
+                    $payload = @{
+                        text = "FAILED: AquaGuard CI/CD pipeline failed. Check Jenkins Console Output."
+                    } | ConvertTo-Json
+
+                    Invoke-RestMethod -Uri $env:SLACK_WEBHOOK -Method Post -ContentType "application/json" -Body $payload
+                '''
+            }
         }
     }
 }
