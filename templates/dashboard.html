@@ -5,157 +5,598 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Authority Dashboard | AquaGuard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #eaf7f5;
-            padding: 30px;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f7fb;
+            color: #18334f;
         }
 
-        h1 { color: #087f73; }
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            background: #102c49;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .logo span {
+            color: #36d3c0;
+        }
+
+        .menu-label {
+            color: #8ba2bb;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 10px 10px 15px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 13px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            color: #c3d2e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #1e496b;
+            color: #52e0cf;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 18px 12px;
+            border-top: 1px solid #29445e;
+            color: #a8bed2;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 4%;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            color: #153958;
+        }
+
+        .topbar p {
+            color: #8493a5;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .admin {
+            background: white;
+            border: 1px solid #e7edf4;
+            border-radius: 10px;
+            padding: 11px 16px;
+            color: #426078;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* STATISTICS */
+
+        .section-heading {
+            font-size: 17px;
+            margin-bottom: 17px;
+            color: #24415c;
+        }
 
         .stats {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin: 25px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 32px;
         }
 
         .stat {
-            flex: 1;
-            min-width: 150px;
             background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e7edf4;
+            border-radius: 14px;
+            padding: 23px;
+            box-shadow: 0 5px 20px rgba(24,54,86,0.035);
         }
 
-        .stat h2 {
-            color: #087f73;
-            margin-bottom: 5px;
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
         }
+
+        .stat-label {
+            color: #77889c;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .blue { background: #e7f0ff; }
+        .orange { background: #fff1df; }
+        .green { background: #e0f7ed; }
+
+        .stat h2 {
+            color: #153958;
+            font-size: 31px;
+            font-weight: 800;
+        }
+
+        .stat small {
+            display: block;
+            color: #95a3b2;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        /* TABLE */
 
         .table-box {
             background: white;
-            padding: 20px;
-            border-radius: 12px;
+            border: 1px solid #e7edf4;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(24,54,86,0.035);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 23px;
+        }
+
+        .table-header h2 {
+            color: #193b59;
+            font-size: 18px;
+        }
+
+        .table-header p {
+            color: #8a99a9;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .live {
+            color: #078f80;
+            background: #e2f7f1;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .table-scroll {
             overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 750px;
+            min-width: 850px;
         }
 
-        th, td {
-            padding: 13px;
-            border-bottom: 1px solid #ddd;
+        th {
             text-align: left;
+            background: #f6f9fc;
+            color: #8292a5;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 15px 12px;
         }
 
-        th { background: #eaf7f5; }
+        td {
+            padding: 17px 12px;
+            border-bottom: 1px solid #edf1f5;
+            font-size: 12px;
+            color: #50657b;
+            vertical-align: middle;
+        }
 
-        select, button {
+        tbody tr:hover {
+            background: #f9fcfd;
+        }
+
+        .complaint-id {
+            color: #087f9e;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .location {
+            color: #24415c;
+            font-weight: 700;
+        }
+
+        .description {
+            max-width: 190px;
+            overflow-wrap: anywhere;
+        }
+
+        .severity {
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fff3df;
+            color: #c17c19;
+        }
+
+        .progress {
+            background: #e8f1ff;
+            color: #3978c7;
+        }
+
+        .resolved {
+            background: #e0f7eb;
+            color: #13885a;
+        }
+
+        .update-form {
+            display: flex;
+            gap: 6px;
+        }
+
+        select {
             padding: 8px;
-            border-radius: 5px;
+            border: 1px solid #dce5ed;
+            border-radius: 7px;
+            background: white;
+            color: #496078;
+            font-family: inherit;
+            font-size: 11px;
+            outline: none;
         }
 
         button {
-            background: #087f73;
-            color: white;
             border: none;
+            background: #0b9e96;
+            color: white;
+            border-radius: 7px;
+            padding: 8px 11px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        a { color: #087f73; }
+        button:hover {
+            background: #087f78;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #8292a5;
+        }
+
+        .back {
+            margin-top: 25px;
+        }
+
+        .back a {
+            color: #078f89;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: #9aa8b6;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media(max-width: 850px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 25px 20px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .menu-label,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu a {
+                margin: 0;
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .table-box {
+                padding: 17px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-<div class="container">
+<div class="layout">
 
-    <h1>💧 AquaGuard Authority Dashboard</h1>
-    <p>Monitor and manage reported water leakage complaints.</p>
+    <aside class="sidebar">
 
-    <div class="stats">
-        <div class="stat">
-            <h2>{{ complaints|length }}</h2>
-            <p>Total Complaints</p>
+        <div class="logo">Aqua<span>Guard.</span></div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <div class="menu">
+            <a href="/" >⌂ &nbsp; Home</a>
+            <a href="/report">＋ &nbsp; Report Leak</a>
+            <a href="/track">⌕ &nbsp; Track Complaint</a>
+            <a href="/dashboard" class="active">▦ &nbsp; Dashboard</a>
         </div>
 
-        <div class="stat">
-            <h2>{{ complaints|selectattr('status', 'equalto', 'Pending')|list|length }}</h2>
-            <p>Pending</p>
+        <div class="sidebar-bottom">
+            <strong>AquaGuard Authority</strong><br>
+            Water Conservation System<br>
+            Every Drop Matters 💧
         </div>
 
-        <div class="stat">
-            <h2>{{ complaints|selectattr('status', 'equalto', 'Resolved')|list|length }}</h2>
-            <p>Resolved</p>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Authority Dashboard</h1>
+                <p>Monitor, manage and resolve water leakage reports.</p>
+            </div>
+
+            <div class="admin">🛡️ Administrator</div>
+        </header>
+
+        <h2 class="section-heading">Overview</h2>
+
+        <section class="stats">
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span class="stat-label">Total Complaints</span>
+                    <span class="stat-icon blue">📋</span>
+                </div>
+                <h2>{{ complaints|length }}</h2>
+                <small>All reported incidents</small>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span class="stat-label">Pending Complaints</span>
+                    <span class="stat-icon orange">⏳</span>
+                </div>
+                <h2>{{ complaints|selectattr('status', 'equalto', 'Pending')|list|length }}</h2>
+                <small>Awaiting action</small>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <span class="stat-label">Resolved Complaints</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2>{{ complaints|selectattr('status', 'equalto', 'Resolved')|list|length }}</h2>
+                <small>Successfully resolved</small>
+            </div>
+
+        </section>
+
+        <section class="table-box">
+
+            <div class="table-header">
+                <div>
+                    <h2>Complaint Management</h2>
+                    <p>Review reports and update their resolution status.</p>
+                </div>
+
+                <span class="live">● LIVE RECORDS</span>
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                        <tr>
+                            <td class="complaint-id">
+                                {{ complaint['complaint_id'] }}
+                            </td>
+
+                            <td class="location">
+                                {{ complaint['location'] }}
+                            </td>
+
+                            <td class="description">
+                                {{ complaint['description'] }}
+                            </td>
+
+                            <td class="severity">
+                                {{ complaint['severity'] }}
+                            </td>
+
+                            <td>
+                                {% if complaint['status'] == 'Pending' %}
+                                    <span class="status pending">Pending</span>
+                                {% elif complaint['status'] == 'In Progress' %}
+                                    <span class="status progress">In Progress</span>
+                                {% else %}
+                                    <span class="status resolved">Resolved</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <form class="update-form"
+                                      method="POST"
+                                      action="/update/{{ complaint['id'] }}">
+
+                                    <select name="status">
+
+                                        <option value="Pending"
+                                            {% if complaint['status'] == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="In Progress"
+                                            {% if complaint['status'] == 'In Progress' %}selected{% endif %}>
+                                            In Progress
+                                        </option>
+
+                                        <option value="Resolved"
+                                            {% if complaint['status'] == 'Resolved' %}selected{% endif %}>
+                                            Resolved
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit">Update</button>
+
+                                </form>
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                💧 No complaints reported yet. Everything is clear!
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <div class="back">
+            <a href="/">← Back to Home</a>
         </div>
-    </div>
 
-    <div class="table-box">
-        <h2>Reported Complaints</h2>
+        <footer>
+            © 2026 AquaGuard · Smart Water Conservation Platform
+        </footer>
 
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Location</th>
-                <th>Description</th>
-                <th>Severity</th>
-                <th>Status</th>
-                <th>Update</th>
-            </tr>
-
-            {% for complaint in complaints %}
-            <tr>
-                <td>{{ complaint['complaint_id'] }}</td>
-                <td>{{ complaint['location'] }}</td>
-                <td>{{ complaint['description'] }}</td>
-                <td>{{ complaint['severity'] }}</td>
-                <td>{{ complaint['status'] }}</td>
-                <td>
-                    <form method="POST"
-                          action="/update/{{ complaint['id'] }}">
-
-                        <select name="status">
-                            <option value="Pending"
-                                {% if complaint['status'] == 'Pending' %}selected{% endif %}>
-                                Pending
-                            </option>
-
-                            <option value="In Progress"
-                                {% if complaint['status'] == 'In Progress' %}selected{% endif %}>
-                                In Progress
-                            </option>
-
-                            <option value="Resolved"
-                                {% if complaint['status'] == 'Resolved' %}selected{% endif %}>
-                                Resolved
-                            </option>
-                        </select>
-
-                        <button type="submit">Update</button>
-                    </form>
-                </td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="6">No complaints have been reported yet.</td>
-            </tr>
-            {% endfor %}
-        </table>
-    </div>
-
-    <p><a href="/">← Back to Home</a></p>
+    </main>
 
 </div>
+
 </body>
 </html>

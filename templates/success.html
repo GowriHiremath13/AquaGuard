@@ -5,60 +5,261 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complaint Submitted | AquaGuard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #eaf7f5;
-            text-align: center;
-            padding: 60px 20px;
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f8fc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #173957;
+        }
+
+        nav {
+            height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid #e7edf4;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #12365a;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #0da99b;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #718198;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 55px 20px;
         }
 
         .card {
-            max-width: 500px;
-            margin: auto;
+            width: 100%;
+            max-width: 570px;
             background: white;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            padding: 45px 40px;
+            border-radius: 20px;
+            border: 1px solid #e7edf4;
+            box-shadow: 0 15px 45px rgba(24,54,86,0.07);
+            text-align: center;
         }
 
-        h1 { color: #087f73; }
-        .ticket {
-            background: #eaf7f5;
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 22px;
-            font-weight: bold;
-            color: #087f73;
-            margin: 20px 0;
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            background: #e1f8ef;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 25px;
+            font-size: 39px;
+            box-shadow: 0 0 0 10px #f1fbf6;
         }
 
-        a {
+        .tag {
             display: inline-block;
-            margin: 10px;
-            padding: 12px 20px;
-            background: #087f73;
-            color: white;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #e2f7f1;
+            color: #078e83;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 29px;
+            color: #153958;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            color: #8291a4;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .ticket-box {
+            margin: 30px 0 20px;
+            padding: 22px;
+            background: #f0faf9;
+            border: 1px dashed #8bd6cc;
+            border-radius: 13px;
+        }
+
+        .ticket-label {
+            color: #72899a;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .ticket {
+            color: #078f89;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            overflow-wrap: anywhere;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #8796a6;
+            line-height: 1.7;
+            margin-bottom: 27px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 9px;
             text-decoration: none;
-            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: linear-gradient(110deg, #087eaa, #0da99b);
+            color: white;
+        }
+
+        .secondary {
+            background: #edf4f8;
+            color: #35536e;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary:hover {
+            box-shadow: 0 7px 18px rgba(13,169,155,0.2);
+        }
+
+        .bottom-message {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #edf1f5;
+            color: #9aa8b5;
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: #99a7b5;
+            font-size: 11px;
+        }
+
+        @media(max-width: 500px) {
+            .card {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .ticket {
+                font-size: 22px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<div class="card">
-    <h1>✅ Complaint Submitted!</h1>
-    <p>Thank you for helping us conserve water.</p>
-    <p>Your complaint has been successfully recorded.</p>
+<nav>
+    <a href="/" class="logo">Aqua<span>Guard.</span></a>
+    <a href="/" class="nav-link">Home</a>
+</nav>
 
-    <p>Your Complaint ID:</p>
-    <div class="ticket">{{ complaint_id }}</div>
+<main>
 
-    <p>Please save this ID to track your complaint.</p>
+    <section class="card">
 
-    <a href="/track">Track Complaint</a>
-    <a href="/">Back to Home</a>
-</div>
+        <div class="success-icon">✓</div>
+
+        <span class="tag">REPORT RECEIVED</span>
+
+        <h1>Thank you for taking action!</h1>
+
+        <p class="message">
+            Your water leakage complaint has been successfully recorded.
+            Every report brings us one step closer to reducing water wastage.
+        </p>
+
+        <div class="ticket-box">
+            <p class="ticket-label">YOUR UNIQUE COMPLAINT ID</p>
+            <div class="ticket">{{ complaint_id }}</div>
+        </div>
+
+        <p class="note">
+            Please save this ID. You will need it to check the status
+            of your complaint through AquaGuard.
+        </p>
+
+        <div class="actions">
+            <a href="/track" class="btn primary">Track My Complaint →</a>
+            <a href="/" class="btn secondary">Back to Home</a>
+        </div>
+
+        <div class="bottom-message">
+            💧 Your small action can make a big difference.
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 AquaGuard · Detect. Report. Resolve. Conserve.
+</footer>
 
 </body>
 </html>

@@ -4,87 +4,412 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Report Leakage | AquaGuard</title>
+    <title>Report a Leak | AquaGuard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #eaf7f5;
+        * {
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f8fb;
+            color: #102b46;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav {
+            height: 78px;
+            padding: 0 8%;
+            background: white;
+            border-bottom: 1px solid #e8eff3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: #16b8ad;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #617487;
+        }
+
+        .nav-links a:hover {
+            color: #16a99f;
         }
 
         .container {
-            max-width: 550px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
         }
 
-        h1 { color: #087f73; }
-        p { color: #555; }
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #079d96;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        h1 {
+            font-size: 35px;
+            margin: 12px 0;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: #718397;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card, .info-card {
+            background: white;
+            border: 1px solid #e7eef3;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px #102b4608;
+        }
+
+        .form-title {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: #8493a1;
+            font-size: 12px;
+            margin-bottom: 28px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
 
         label {
             display: block;
-            margin-top: 18px;
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #e05d65;
         }
 
         input, textarea, select {
             width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 7px;
+            padding: 14px 15px;
+            border: 1px solid #dce6ed;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background: #fbfdfe;
+            color: #102b46;
+            transition: 0.2s;
         }
 
-        button {
+        input:focus, textarea:focus, select:focus {
+            border-color: #16b8ad;
+            box-shadow: 0 0 0 3px #16b8ad18;
+            background: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #8b9aa7;
+            margin-top: 7px;
+        }
+
+        .submit-btn {
             width: 100%;
-            padding: 13px;
-            margin-top: 25px;
-            background: #087f73;
-            color: white;
             border: none;
-            border-radius: 7px;
-            font-size: 16px;
+            background: #16b8ad;
+            color: white;
+            padding: 15px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
+            transition: 0.2s;
         }
 
-        button:hover { background: #05645b; }
-        a { color: #087f73; }
+        .submit-btn:hover {
+            background: #0c9e97;
+            transform: translateY(-1px);
+        }
+
+        .info-card {
+            background: #102b46;
+            color: white;
+        }
+
+        .info-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            background: #ffffff18;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .info-card > p {
+            color: #c0d3df;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .steps {
+            margin-top: 28px;
+        }
+
+        .step {
+            display: flex;
+            gap: 13px;
+            margin-bottom: 23px;
+        }
+
+        .number {
+            width: 27px;
+            height: 27px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #16b8ad;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .step strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .step small {
+            color: #b5cbd8;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 13px;
+            background: #ffffff12;
+            border-radius: 9px;
+            font-size: 11px;
+            color: #c7dbe5;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 750px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 35px auto;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 11px;
+            }
+
+            .form-card, .info-card {
+                padding: 22px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <h1>💧 Report Water Leakage</h1>
-    <p>Help us conserve water. Report a leakage in your area.</p>
+<nav>
+    <a href="/" class="brand">💧 Aqua<span>Guard</span></a>
 
-    <form method="POST" action="/report">
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/track">Track</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
 
-        <label>Leakage Location</label>
-        <input type="text" name="location"
-               placeholder="Enter area or street name" required>
+<main class="container">
 
-        <label>Description</label>
-        <textarea name="description" rows="4"
-                  placeholder="Describe the leakage..." required></textarea>
+    <div class="page-heading">
+        <div class="eyebrow">COMMUNITY WATER PROTECTION</div>
+        <h1>Report a water leakage</h1>
+        <p class="subtitle">
+            Spotted a leaking pipeline or damaged water connection?
+            Tell us about it so the issue can be tracked and addressed.
+        </p>
+    </div>
 
-        <label>Severity</label>
-        <select name="severity" required>
-            <option value="">Select severity</option>
-            <option value="Low">Low</option>
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
-        </select>
+    <div class="content">
 
-        <button type="submit">Submit Complaint</button>
-    </form>
+        <section class="form-card">
+            <h2 class="form-title">Leakage details</h2>
+            <p class="form-description">
+                Fill in the information below to register your complaint.
+            </p>
 
-    <p><a href="/">← Back to Home</a></p>
-</div>
+            <form method="POST" action="/report">
+
+                <div class="field">
+                    <label for="location">
+                        Leakage location <span class="required">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="Enter street, area or nearby landmark"
+                        required
+                    >
+                    <p class="hint">
+                        Provide a clear location to help identify the issue.
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="description">
+                        Describe the problem <span class="required">*</span>
+                    </label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe the leakage, damaged pipeline or overflowing water..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="severity">
+                        Leakage severity <span class="required">*</span>
+                    </label>
+
+                    <select id="severity" name="severity" required>
+                        <option value="">Select severity</option>
+                        <option value="Low">Low - Minor leakage</option>
+                        <option value="Medium">Medium - Continuous leakage</option>
+                        <option value="High">High - Major water wastage</option>
+                    </select>
+
+                    <p class="hint">
+                        Choose the severity based on the visible extent of leakage.
+                    </p>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Leakage Report →
+                </button>
+
+            </form>
+        </section>
+
+        <aside class="info-card">
+            <div class="info-icon">💧</div>
+
+            <h3>Every report makes a difference.</h3>
+
+            <p>
+                Your report helps bring attention to water leakage
+                incidents and supports better monitoring of
+                community water resources.
+            </p>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="number">1</div>
+                    <div>
+                        <strong>Submit your report</strong>
+                        <small>Share the location and details of the leakage.</small>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="number">2</div>
+                    <div>
+                        <strong>Receive a complaint ID</strong>
+                        <small>Use your unique ID to track your report.</small>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="number">3</div>
+                    <div>
+                        <strong>Monitor its progress</strong>
+                        <small>Check status updates as the complaint is handled.</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                🌱 Please provide accurate information.
+                Duplicate or unclear reports may delay follow-up.
+            </div>
+        </aside>
+
+    </div>
+</main>
 
 </body>
 </html>
