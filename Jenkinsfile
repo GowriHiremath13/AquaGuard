@@ -45,7 +45,7 @@ pipeline {
             withCredentials([string(credentialsId: 'slack-webhook', variable: 'SLACK_WEBHOOK')]) {
                 powershell '''
                     $payload = @{
-                        text = "SUCCESS: AquaGuard CI/CD pipeline completed! Docker deployment and Selenium tests passed."
+                        text = "GREEN: AquaGuard BUILD SUCCESS! Job: $env:JOB_NAME | Build: #$env:BUILD_NUMBER | Docker deployment and Selenium tests passed. Details: $env:BUILD_URL"
                     } | ConvertTo-Json
 
                     Invoke-RestMethod -Uri $env:SLACK_WEBHOOK -Method Post -ContentType "application/json" -Body $payload
@@ -57,7 +57,7 @@ pipeline {
             withCredentials([string(credentialsId: 'slack-webhook', variable: 'SLACK_WEBHOOK')]) {
                 powershell '''
                     $payload = @{
-                        text = "FAILED: AquaGuard CI/CD pipeline failed. Check Jenkins Console Output."
+                        text = "RED: AquaGuard BUILD FAILED! Job: $env:JOB_NAME | Build: #$env:BUILD_NUMBER | Check Jenkins Console Output. Details: $env:BUILD_URL"
                     } | ConvertTo-Json
 
                     Invoke-RestMethod -Uri $env:SLACK_WEBHOOK -Method Post -ContentType "application/json" -Body $payload
