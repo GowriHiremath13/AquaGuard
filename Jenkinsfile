@@ -3,7 +3,6 @@ pipeline {
     agent any
 
     stages {
-
         // 1. BUILD DOCKER IMAGE
         stage('Build Docker Image') {
             steps {
