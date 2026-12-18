@@ -4,14 +4,16 @@ pipeline {
 
     stages {
 
+        // 1. BUILD DOCKER IMAGE
         stage('Build Docker Image') {
             steps {
-                
                 echo 'Building AquaGuard Docker image'
-               bat 'docker buildx build  -t aquaguard:latest .'
+
+                bat 'docker build -t aquaguard:latest .'
             }
         }
 
+        // 2. DEPLOY APPLICATION
         stage('Deploy Application') {
             steps {
                 echo 'Deploying AquaGuard container'
@@ -23,6 +25,7 @@ pipeline {
             }
         }
 
+        // 3. SELENIUM TESTING
         stage('Selenium Testing') {
             steps {
                 echo 'Running AquaGuard automated tests'
@@ -34,6 +37,7 @@ pipeline {
         }
     }
 
+    // 4. SLACK NOTIFICATIONS
     post {
         success {
             withCredentials([string(credentialsId: 'slack-webhook', variable: 'SLACK_WEBHOOK')]) {
