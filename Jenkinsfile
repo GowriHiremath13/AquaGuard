@@ -6,9 +6,9 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker buildx version'
+                
                 echo 'Building AquaGuard Docker image'
-               bat 'docker buildx build --load -t aquaguard:latest .'
+               bat 'docker buildx build  -t aquaguard:latest .'
             }
         }
 
