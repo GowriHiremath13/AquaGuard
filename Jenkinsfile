@@ -14,15 +14,18 @@ pipeline {
 
         // 2. DEPLOY APPLICATION
         stage('Deploy Application') {
-            steps {
-                echo 'Deploying AquaGuard container'
-
-                bat '''
+    steps {
+        withCredentials([string(
+            credentialsId: 'aquaguard-admin-password',
+            variable: 'ADMIN_PASSWORD'
+        )]) {
+            bat '''
                 docker rm -f aquaguard-app 2>NUL
-                docker run -d -p 5000:5000 --name aquaguard-app aquaguard:latest
-                '''
-            }
+                docker run -d -p 5000:5000 --name aquaguard-app -e AQUAGUARD_ADMIN_PASSWORD=%ADMIN_PASSWORD% aquaguard:latest
+            '''
         }
+    }
+}
 
         // 3. SELENIUM TESTING
         stage('Selenium Testing') {
